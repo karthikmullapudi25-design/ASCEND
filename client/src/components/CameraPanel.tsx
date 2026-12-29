@@ -132,6 +132,34 @@ export function CameraPanel({ captureRef }: { captureRef: MutableRefObject<Captu
     syncCaptureRef();
   };
 
+  const handleCapturePhoto = () => {
+    const video = videoRef.current;
+    if (!video || !video.videoWidth) {
+      setError('Camera is still loading — try again in a moment.');
+      return;
+    }
+    const scale = Math.min(1, 768 / video.videoWidth);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      setError('Could not capture photo.');
+      return;
+    }
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const base64 = canvas.toDataURL('image/jpeg', 0.72).split(',')[1];
+    if (!base64) {
+      setError('Could not capture photo.');
+      return;
+    }
+    uploadedBase64Ref.current = base64;
+    setUploadedPreview(`data:image/jpeg;base64,${base64}`);
+    setUploadedName('Captured photo');
+    setError('');
+    syncCaptureRef();
+  };
+
   const button =
     'rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white transition hover:bg-white/20';
 
@@ -146,6 +174,15 @@ export function CameraPanel({ captureRef }: { captureRef: MutableRefObject<Captu
           />
           <div className="flex items-center gap-2 px-1 text-[12px] text-[#dce0f5]">
             <span className="max-w-[180px] truncate">{uploadedName || 'Photo attached'}</span>
+            {on && (
+              <button
+                type="button"
+                onClick={clearUploadedPhoto}
+                className="rounded-full bg-violet-500/35 px-2.5 py-0.5 text-[11px] font-medium text-white hover:bg-violet-500/55"
+              >
+                Retake
+              </button>
+            )}
             <button
               type="button"
               onClick={clearUploadedPhoto}
@@ -157,22 +194,34 @@ export function CameraPanel({ captureRef }: { captureRef: MutableRefObject<Captu
         </div>
       )}
 
-      {on && !uploadedPreview && (
-        <video ref={videoRef} muted playsInline className="w-full max-w-sm rounded-2xl" />
-      )}
+      <video
+        ref={videoRef}
+        muted
+        playsInline
+        className={`w-full max-w-sm rounded-2xl ${on && !uploadedPreview ? 'block' : 'hidden'}`}
+      />
 
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" className={button} onClick={() => setOn(!on)}>
           {on ? 'Turn camera off' : '📷 Camera'}
         </button>
         {on && !uploadedPreview && (
-          <button
-            type="button"
-            className={button}
-            onClick={() => setFacing(facing === 'user' ? 'environment' : 'user')}
-          >
-            Flip
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={handleCapturePhoto}
+              className="rounded-full border border-violet-400/60 bg-violet-600/80 px-5 py-2 text-sm font-semibold text-white shadow-[0_0_16px_rgba(139,92,246,0.45)] transition hover:bg-violet-500"
+            >
+              📸 Click Photo
+            </button>
+            <button
+              type="button"
+              className={button}
+              onClick={() => setFacing(facing === 'user' ? 'environment' : 'user')}
+            >
+              Flip
+            </button>
+          </>
         )}
         <input
           ref={fileInputRef}
