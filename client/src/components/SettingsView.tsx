@@ -52,7 +52,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ language, onLanguage
   };
 
   const handleReset = () => {
-    handleThemeChange('cosmic');
+    handleThemeChange('dark');
     handleLanguageChange('en');
     handlePaceChange(1.0);
     setReduceMotion(false);

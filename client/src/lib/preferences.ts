@@ -1,6 +1,6 @@
 import type { SupportedLanguage } from '../types';
 
-export type AscendTheme = 'cosmic' | 'ocean' | 'emerald' | 'sunset';
+export type AscendTheme = 'dark' | 'light' | 'ocean' | 'sunset';
 
 export const THEME_OPTIONS: Array<{
   id: AscendTheme;
@@ -9,22 +9,22 @@ export const THEME_OPTIONS: Array<{
   swatch: string;
 }> = [
   {
-    id: 'cosmic',
-    label: 'Cosmic Violet',
-    description: 'Deep navy & violet glow',
-    swatch: 'linear-gradient(135deg, #7c3aed 0%, #38bdf8 100%)',
+    id: 'dark',
+    label: 'Dark',
+    description: 'Deep cosmic navy & violet',
+    swatch: 'linear-gradient(135deg, #131129 0%, #7c3aed 100%)',
+  },
+  {
+    id: 'light',
+    label: 'Light',
+    description: 'Clean bright glass daylight',
+    swatch: 'linear-gradient(135deg, #f8fafc 0%, #a5b4fc 100%)',
   },
   {
     id: 'ocean',
     label: 'Midnight Ocean',
     description: 'Cool slate blue & teal',
     swatch: 'linear-gradient(135deg, #0284c7 0%, #2dd4bf 100%)',
-  },
-  {
-    id: 'emerald',
-    label: 'Emerald Forest',
-    description: 'Calm dark green & mint',
-    swatch: 'linear-gradient(135deg, #059669 0%, #38bdf8 100%)',
   },
   {
     id: 'sunset',
@@ -42,13 +42,13 @@ const REDUCE_MOTION_KEY = 'ascend_reduce_motion';
 export function getSavedTheme(): AscendTheme {
   try {
     const val = window.localStorage.getItem(THEME_KEY);
-    if (val === 'ocean' || val === 'emerald' || val === 'sunset' || val === 'cosmic') {
+    if (val === 'dark' || val === 'light' || val === 'ocean' || val === 'sunset') {
       return val;
     }
   } catch {
     // ignore storage errors
   }
-  return 'cosmic';
+  return 'dark';
 }
 
 export function applyTheme(theme: AscendTheme): void {
