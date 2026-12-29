@@ -37,14 +37,23 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   onNavigate,
 }) => {
   const [data, setData] = useState<RoadmapPayload | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const loadRoadmap = () => {
+    setError(null);
     fetch('/api/roadmap')
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((json: RoadmapPayload | null) => {
         if (json) setData(json);
       })
-      .catch(() => {});
+      .catch(() => setError('Could not load your roadmap right now. Please try again.'));
+  };
+
+  useEffect(() => {
+    loadRoadmap();
   }, [user, refreshToken]);
 
   return (
@@ -55,6 +64,19 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           Milestones, projects, and resources updated automatically after each exam and mock interview.
         </p>
       </div>
+
+      {error && (
+        <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-amber-400/30 bg-amber-500/10 p-4 text-[13.5px] text-amber-200">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={loadRoadmap}
+            className="glass-pill rounded-full px-3.5 py-1.5 text-[12px] font-medium"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {data && (
         <>

@@ -166,7 +166,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <p className="mt-2 text-[13px] leading-relaxed text-[#a8b0cf]">
             Learn, take the exam and unlock the next level.
           </p>
-          <span className="mt-5 text-[13px] font-medium text-sky-300">Continue level 3</span>
+          <span className="mt-5 text-[13px] font-medium text-sky-300">Explore skills</span>
         </button>
 
         <button

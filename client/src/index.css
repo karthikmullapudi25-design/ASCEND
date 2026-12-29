@@ -70,11 +70,29 @@ html[data-theme='light'] .text-white {
 }
 
 html[data-theme='light'] .text-ascend-muted,
+html[data-theme='light'] .text-ascend-dim,
 html[data-theme='light'] .text-\[\#c8cde3\],
 html[data-theme='light'] .text-\[\#dce0f5\],
 html[data-theme='light'] .text-\[\#d4d9f0\],
-html[data-theme='light'] .text-\[\#a8b0cf\] {
+html[data-theme='light'] .text-\[\#a8b0cf\],
+html[data-theme='light'] .text-\[\#b2b9d6\],
+html[data-theme='light'] .text-\[\#b5bcda\],
+html[data-theme='light'] .text-\[\#cfd4eb\],
+html[data-theme='light'] .text-\[\#c5cce6\] {
   color: #475569 !important;
+}
+
+html[data-theme='light'] .text-emerald-200 {
+  color: #065f46 !important;
+}
+
+html[data-theme='light'] .text-amber-200,
+html[data-theme='light'] .text-amber-300 {
+  color: #92400e !important;
+}
+
+html[data-theme='light'] .text-violet-200 {
+  color: #5b21b6 !important;
 }
 
 html[data-theme='light'] .voice-orb-btn,

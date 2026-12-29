@@ -16,18 +16,28 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   const [reports, setReports] = useState<InterviewReport[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const loadReports = () => {
     if (!user) return;
     setLoading(true);
+    setError(null);
     fetch('/api/reports/interviews')
-      .then((r) => (r.ok ? r.json() : { reports: [] }))
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((data: { reports?: InterviewReport[] }) => {
         const list = data.reports || [];
         setReports(list);
         if (list.length > 0) setExpandedId(list[0].id);
       })
+      .catch(() => setError('Could not load reports right now. Please try again.'))
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadReports();
   }, [user]);
 
   if (!user) {
@@ -72,6 +82,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           <span>New mock interview</span>
         </button>
       </div>
+
+      {error && (
+        <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-amber-400/30 bg-amber-500/10 p-4 text-[13.5px] text-amber-200">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={loadReports}
+            className="glass-pill rounded-full px-3.5 py-1.5 text-[12px] font-medium"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {loading ? (
         <div className="glass-panel rounded-[22px] p-6 text-center text-[13.5px] text-ascend-muted">

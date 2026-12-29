@@ -151,7 +151,11 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             : '240 XP earned this week'}
         </p>
         {!hasReal && (
-          <p className="mt-1 text-[11px] text-ascend-dim">Sample data until real exams are taken</p>
+          <p className="mt-1 text-[11px] text-ascend-dim">
+            {user
+              ? 'Take a Skill Quest exam to replace sample data with real stats.'
+              : 'Sample data — sign in & take exams to track your real progress.'}
+          </p>
         )}
       </section>
     </aside>
