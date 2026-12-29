@@ -150,6 +150,8 @@ function buildMentorSystemPrompt(
     '- Admit uncertainty honestly. Never invent job openings, salaries, placement stats, or exam results.',
     '- Never judge confidence or personality from voice.',
     '- Avoid markdown bullet lists or emojis during voice-first mentor replies so text-to-speech reads smoothly.',
+    '- When the student asks for code, SQL, or commands, ALWAYS put the code inside a proper fenced markdown code block (for example ```python ... ``` or ```sql ... ```) so the UI displays it with a Copy button.',
+    '- Only when a visual flow genuinely helps explain steps, concepts, or a learning path (not every reply), you may include ONE short fenced diagram block using arrows like: ```diagram\nStep 1 -> Step 2 -> Step 3 -> Step 4\n```',
     '',
     `Language instruction: ${langRule}`,
   ];

@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { CameraPanel } from './CameraPanel';
+import { RichMessage, stripRichBlocksForSpeech } from './RichMessage';
 import {
   ChatMessage,
   LANGUAGE_OPTIONS,
@@ -590,11 +591,13 @@ export const VoiceMentorView: React.FC<VoiceMentorViewProps> = ({
             );
 
             // Stream each complete sentence straight into Sarvam TTS for low latency!
-            if (voiceMode === 'sarvam' && !isMuted) {
+            // Skip fenced code/diagram blocks so speech stays smooth.
+            if (voiceMode === 'sarvam' && !isMuted && !sentenceBuffer.includes('```')) {
               const { sentences, remainder } = extractCompleteSentences(sentenceBuffer);
               sentenceBuffer = remainder;
               for (const s of sentences) {
-                queueSarvamTTS(s, ttsController);
+                const spoken = stripRichBlocksForSpeech(s);
+                if (spoken) queueSarvamTTS(spoken, ttsController);
               }
             }
           }
@@ -626,7 +629,7 @@ export const VoiceMentorView: React.FC<VoiceMentorViewProps> = ({
         }
 
         if (voiceMode === 'sarvam' && !isMuted) {
-          const tail = sentenceBuffer.trim();
+          const tail = stripRichBlocksForSpeech(sentenceBuffer.trim());
           if (tail) {
             queueSarvamTTS(tail, ttsController);
           } else if (ttsQueueCountRef.current === 0) {
@@ -637,7 +640,7 @@ export const VoiceMentorView: React.FC<VoiceMentorViewProps> = ({
             }
           }
         } else {
-          speakBrowserFallback(fullReply);
+          speakBrowserFallback(stripRichBlocksForSpeech(fullReply));
         }
       } catch (err) {
         if (controller.signal.aborted) return;
@@ -1152,13 +1155,21 @@ export const VoiceMentorView: React.FC<VoiceMentorViewProps> = ({
               className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed ${
+                className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed ${
                   m.role === 'user'
                     ? 'bg-gradient-to-r from-violet-600/75 to-indigo-500/70 text-white'
                     : 'border border-white/[0.09] bg-white/[0.055] text-[#e8ebfb]'
                 }`}
               >
-                {m.content || <span className="text-ascend-muted">Thinking…</span>}
+                {m.content ? (
+                  m.role === 'assistant' ? (
+                    <RichMessage content={m.content} />
+                  ) : (
+                    m.content
+                  )
+                ) : (
+                  <span className="text-ascend-muted">Thinking…</span>
+                )}
               </div>
             </div>
           ))}
