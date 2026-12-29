@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+data
+server/.data
+_legacy_app
+.env
+.env.*
+!.env.example
+*.log
