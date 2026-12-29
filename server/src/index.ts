@@ -525,7 +525,7 @@ app.post('/api/chat', aiRateLimit, async (req: AuthedRequest, res) => {
     if (profile.goal) lines.push(`Career goal: ${profile.goal}`);
     if (memories.length) {
       lines.push('Saved memories:');
-      for (const m of memories.slice(0, 15)) {
+      for (const m of memories.slice(0, 8)) {
         lines.push(`- [${m.category}] ${m.content}`);
       }
     }
@@ -535,6 +535,7 @@ app.post('/api/chat', aiRateLimit, async (req: AuthedRequest, res) => {
   res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
   res.flushHeaders?.();
 
   const abortController = new AbortController();
@@ -547,8 +548,9 @@ app.post('/api/chat', aiRateLimit, async (req: AuthedRequest, res) => {
   try {
     const stream = provider.streamChat({
       systemPrompt: buildMentorSystemPrompt(language, contextBlock || undefined),
-      messages: messages.slice(-20),
+      messages: messages.slice(-10),
       image,
+      maxOutputTokens: 420,
       signal: abortController.signal,
     });
 
