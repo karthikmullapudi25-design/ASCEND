@@ -27,6 +27,38 @@
     linear-gradient(160deg, #131129 0%, #0d0e20 48%, #090a17 100%);
 }
 
+html[data-theme='ocean'] .ascend-backdrop {
+  background:
+    radial-gradient(60% 50% at 50% 8%, rgba(14, 165, 233, 0.26) 0%, rgba(8, 20, 34, 0) 68%),
+    radial-gradient(45% 45% at 15% 85%, rgba(6, 95, 146, 0.24) 0%, rgba(8, 20, 34, 0) 70%),
+    radial-gradient(40% 45% at 88% 78%, rgba(45, 212, 191, 0.12) 0%, rgba(8, 20, 34, 0) 68%),
+    linear-gradient(160deg, #071929 0%, #061320 50%, #040b14 100%);
+}
+
+html[data-theme='emerald'] .ascend-backdrop {
+  background:
+    radial-gradient(60% 50% at 50% 8%, rgba(16, 185, 129, 0.22) 0%, rgba(8, 24, 18, 0) 68%),
+    radial-gradient(45% 45% at 15% 85%, rgba(5, 102, 74, 0.22) 0%, rgba(8, 24, 18, 0) 70%),
+    radial-gradient(40% 45% at 88% 78%, rgba(56, 189, 248, 0.09) 0%, rgba(8, 24, 18, 0) 68%),
+    linear-gradient(160deg, #071b16 0%, #061411 50%, #040c0a 100%);
+}
+
+html[data-theme='sunset'] .ascend-backdrop {
+  background:
+    radial-gradient(60% 50% at 50% 8%, rgba(244, 114, 182, 0.24) 0%, rgba(28, 12, 24, 0) 68%),
+    radial-gradient(45% 45% at 15% 85%, rgba(251, 146, 60, 0.2) 0%, rgba(28, 12, 24, 0) 70%),
+    radial-gradient(40% 45% at 88% 78%, rgba(168, 85, 247, 0.14) 0%, rgba(28, 12, 24, 0) 68%),
+    linear-gradient(160deg, #211022 0%, #170c1b 50%, #0e0712 100%);
+}
+
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
 /* Frosted glass panels */
 .glass-panel {
   background: rgba(24, 24, 46, 0.56);

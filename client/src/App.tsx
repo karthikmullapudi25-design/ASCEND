@@ -6,6 +6,14 @@ import { Sidebar } from './components/Sidebar';
 import { HomeView } from './components/HomeView';
 import { RightPanel } from './components/RightPanel';
 import { AscendLogo } from './components/AscendLogo';
+import {
+  applyReduceMotion,
+  applyTheme,
+  getSavedLanguage,
+  getSavedReduceMotion,
+  getSavedTheme,
+  saveLanguage,
+} from './lib/preferences';
 
 const VoiceMentorView = lazy(() =>
   import('./components/VoiceMentorView').then((m) => ({ default: m.VoiceMentorView }))
@@ -41,8 +49,19 @@ const ViewFallback: React.FC = () => (
 export const App: React.FC = () => {
   const [activeRoute, setActiveRoute] = useState<NavRoute>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [language, setLanguage] = useState<SupportedLanguage>('en');
+  const [language, setLanguage] = useState<SupportedLanguage>(() => getSavedLanguage());
   const [sphereState, setSphereState] = useState<SphereState>('idle');
+
+  const handleLanguageChange = (nextLang: SupportedLanguage) => {
+    setLanguage(nextLang);
+    saveLanguage(nextLang);
+  };
+
+  // Apply saved visual preferences on mount
+  useEffect(() => {
+    applyTheme(getSavedTheme());
+    applyReduceMotion(getSavedReduceMotion());
+  }, []);
   const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
   const [autoStartVoice, setAutoStartVoice] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -82,7 +101,7 @@ export const App: React.FC = () => {
         return (
           <HomeView
             language={language}
-            onLanguageChange={setLanguage}
+            onLanguageChange={handleLanguageChange}
             onNavigate={setActiveRoute}
             onStartPrompt={handleStartPrompt}
             sphereState={sphereState}
@@ -92,7 +111,7 @@ export const App: React.FC = () => {
         return (
           <VoiceMentorView
             language={language}
-            onLanguageChange={setLanguage}
+            onLanguageChange={handleLanguageChange}
             initialPrompt={pendingPrompt}
             autoStartVoice={autoStartVoice}
             onConsumeInitialPrompt={() => {
@@ -111,7 +130,12 @@ export const App: React.FC = () => {
           />
         );
       case 'settings':
-        return <SettingsView />;
+        return (
+          <SettingsView
+            language={language}
+            onLanguageChange={handleLanguageChange}
+          />
+        );
       case 'interview':
         return (
           <MockInterviewView
